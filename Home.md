@@ -1,6 +1,6 @@
 ## Packages:
 
-*     collaborative environment (git & github)
+*     collaborative environment ([git & github|git-&-gitHub])
 *     data integration/transformation with FME
 *     data integration/transformation with HALE
 *     basic concepts of REST, hiw to use public REST services
