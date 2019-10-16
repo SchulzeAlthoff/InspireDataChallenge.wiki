@@ -1,6 +1,9 @@
+## Projektlog
+[10.10.19: Brainstormin](https://github.com/SchulzeAlthoff/InspireDataChallenge/wiki/Log_10_10_19)
+
 ## Packages:
 
-*     collaborative environment ([git & github|git-&-gitHub])
+*     collaborative environment ([Git&GitHub](https://github.com/SchulzeAlthoff/InspireDataChallenge/wiki/git-&-gitHub))
 *     data integration/transformation with FME
 *     data integration/transformation with HALE
 *     basic concepts of REST, hiw to use public REST services
