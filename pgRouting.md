@@ -10,7 +10,7 @@ Nach der Installation von PostGreSQL kann mithilfe der Anwendung bStack Builder 
 
 ## Erste Schritte mit pgRouting
 
-# Einbinden von OSM-Daten
+### Einbinden von OSM-Daten
 
 Die OSM-Daten eines bestimmten Gebiets können im Netz (bspw. bei [geofabrik](https://download.geofabrik.de/)) heruntergeladen werden.
 Da pgRouting nur .osm - Dateien in eine Datenbank einlesen kann, müssen die heruntergeladenen Daten noch mit dem Tool [osmconvert](https://wiki.openstreetmap.org/wiki/Osmconvert#Download) konvertiert werden. Das Tool kann Bereiche über Eingabe der Bounding Box einschränken (z.B. einen Finnland-Datensatz auf Helsinki einschränken).
@@ -28,7 +28,7 @@ osm2pgrouting -f "E:\GI-Projekt\Helsinki.osm" -c "F:\Program Files\PostgreSQL\9.
 
 (5. Zum Testen können die eingelesenen Daten in QGIS angezeigt hinzugefügt werden)
 
-# Erstes Routing
+### Erstes Routing
 
 Das Routing kann sowohl über eine Erweiterung in QGIS als auch über pgAdmin erfolgen.
 Da das gewichtete Routing in QGIS ist allerdings nicht unproblematisch, wird im Folgenden nur das Vorgehen mit pgAdmin beschrieben.
