@@ -2,6 +2,9 @@
 
 pgRouting ist eine Erweiterung für PostgreSQL, um mithilfe einer Datenbank navigieren zu können.
 
+## Dokumentation
+[pgrouting Dokumentation 2.6](https://docs.pgrouting.org/pdf/en/pgRoutingDocumentation-2.6.0.pdf)
+
 ## Installation
 
 Für pgRouting werden lediglich PostgreSQL und die Erweiterung PostGIS benötigt. PgRouting ist in PostGIS integriert.
