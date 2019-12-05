@@ -56,30 +56,44 @@ SELECT * FROM pgr_dijkstra(
 
 	-- Start- und Endknoten
 
-    482549840, 2472828589,
+    25268746,25268747,
+
+	-- gerichteter/ungerichteter Graph
+
+    directed := true);
+</code>
+Zum Visualisieren in QGIS kann über den Reiter Datenbank -> DB-Verwaltung ein SQL-Fenster aufgerufen werden. Dabei ist allerdings eine weitere Spalte zur Angabe des Geometrietypen erforderlich.
+Durch eine Überabfrage ist dies jedoch einfach realisierbar. Die Abfrage sollte dann wie folgt aussehen:
+
+
+<code>SELECT * FROM ways WHERE gid in(
+SELECT edge FROM pgr_dijkstra(
+
+	-- Unterabfrage (enthält notwendige Spalten id, source, target, cost und die Tabelle mit dem Verkehrsnetz)
+
+    'SELECT gid AS id,
+
+         source_osm AS source,
+
+         target_osm AS target,
+
+         length_m AS cost
+
+         length_m AS reverse_cost
+
+        FROM ways',
+
+	-- Start- und Endknoten
+
+    25268746,25268747,
 
 	-- gerichteter/ungerichteter Graph
 
     directed := true);
 </code>
 
-Der Boolean-Wert für <code>directed</code> kann auch auf <code>false</code> gesetzt werden, da die Anwendung für Fußgänger funktionieren soll.
-Zum Visualisieren in QGIS kann über den Reiter Datenbank -> DB-Verwaltung ein SQL-Fenster aufgerufen werden. Dabei ist allerdings eine weitere Spalte zur Angabe des Geometrietypen erforderlich.
-Durch eine Überabfrage ist dies jedoch einfach realisierbar. Die Abfrage sollte dann wie folgt aussehen:
-
-<code>SELECT * FROM ways WHERE gid in(
-SELECT edge FROM pgr_dijkstra(
--- Unterabfrage (enthält notwendige Spalten id, source, target, cost und die Tabelle mit dem Verkehrsnetz)
-'SELECT gid AS id,
-     source_osm AS source,
-     target_osm AS target,
-     length_m AS cost
-    FROM ways',
--- Start- und Endknoten
-25268746,25268747,
--- gerichteter/ungerichteter Graph
-directed := true));</code>
-
+Umgehen von oneways durch Hinzufügen der reverse costs unmittelbar nach den "normalen" costs:
+<code>length_m AS reverse_cost</code>
 
 Es können auch mehrere Start- bzw. Endknoten gewählt werden. Dazu muss der Start- und/oder Endknoten nur als Array formuliert werden.
 Beispielcode:
