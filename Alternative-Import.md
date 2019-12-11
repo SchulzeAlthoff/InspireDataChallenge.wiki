@@ -31,13 +31,54 @@ Räumlicher Index:
 `create index highways_geom ON highways using gist(way)`   
 Felder für Quell und Zielknoten:   
 `alter table highways add column source integer;`   
-`create index highways_src_idx on highways(source);`   
-`alter table highways add column target integer;` 
-`create index highways_trgt_idx on highways(target);`   
+`create index highways_src_idx on highways(source);`     
+`alter table highways add column target integer;`   
+`create index highways_trgt_idx on highways(target);` 
+       
 Bei kleineren Datensätzen kann die Topologie wie folgt erzeugt werden:   
 `select pgr_createTopology('highways', 0.001, 'ways', 'osm_id')`   
-Bei grossen Datensätzen muss stückweise (z.B. 10000 Records auf einmal) gearbeitet werden. In Anlehnung an den [Post](https://gis.stackexchange.com/questions/270780/pgr-createtopology-with-large-datasets) zum Thema findet sich ein entsprechendes Python Skript unter:[https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py](https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py)
-`python3 topology.py --host localhost --user bochum --password bochum --dbname helsinki_osm --port 5432`    
+Bei grossen Datensätzen muss stückweise (z.B. 10000 Records auf einmal) gearbeitet werden. In Anlehnung an den [Post](https://gis.stackexchange.com/questions/270780/pgr-createtopology-with-large-datasets) zum Thema findet sich ein entsprechendes Python Skript unter:[https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py](https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py)   
+`python3 topology.py --host localhost --user bochum --password bochum --dbname helsinki_osm --port 5432`  
+
+### 4. Zwischenstand
+Es wurde mit dem Skript die folgenden Tabellen aufgefüllt:   
+highways (alle Kanten mit Start und Endknoten):   
+* osm_id bigint NOT NULL,
+* highway text,
+* junction text,
+* motorcar text,
+* foot text,
+* bicycle text,
+* paved text,
+* surface text,
+* tracktype text,
+* barrier text,
+* bridge text,
+* tunnel text,
+* construction text,
+* oneway text,
+* service text,
+* access text,
+* toll text,
+* tourism text,
+* name text,
+* route text,
+* z_order integer,
+* way_area real,
+* tags hstore,
+* way geometry(LineString,3067),
+* source integer,
+* target integer,
+* id integer PRIMARY KEY (id)  
+
+highways_vertices_pgr (neu gebildete Knoten als Start und Endpunkte der Kanten)   
+* id bigint PRIMARY KEY (id),
+* cnt integer,
+* chk integer,
+* ein integer,
+* eout integer,
+* the_geom geometry(Point,3067)
+)
 
 
 
