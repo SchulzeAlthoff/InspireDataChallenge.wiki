@@ -22,8 +22,7 @@ Dazu muss die eineigener Import Style definiert werden (der Standardstil ist fü
 `osm2pgsql -c -S myStyle.def --hstore-all --slim -E 3067 -d helsinki_osm -U bochum -W -H localhost -P 5432 finland-latest.osm.pbf` 
 
 ### 3. Erzeugen der Tabellenstruktur für das Routing-Netz (Kanten)
-Lt. Definition von OSM, werden alle Strassen, Wege und Pfade als 'Highway' getagged (siehe [OSM Tag Dokumentation -> Highway](https://wiki.openstreetmap.org/wiki/Key:highway)). In der Praxis sind offensichtlich einige Wege - speziell Rad und Fusswege - nur als path oder bicyle, ... getagged ohne einen zusätzlichen 'Highway'. Auch werden so weder Fähren noch Radwege auf aufgelassenen Bahngleisen berücksichtigt.   
-Für einen ersten Netzwurf soll aber damit gearbeitet werden: 
+Lt. Definition von OSM, werden alle Strassen, Wege und Pfade als 'Highway' getagged (siehe [OSM Tag Dokumentation -> Highway](https://wiki.openstreetmap.org/wiki/Key:highway)). In der Praxis sind offensichtlich einige Wege - speziell Rad und Fusswege - nur als path oder bicyle, ... getagged ohne einen zusätzlichen 'Highway'. Auch werden so weder Fähren noch Radwege auf aufgelassenen Bahngleisen berücksichtigt. Für einen ersten Netzwurf werden aber nur 'Highways' verwendet.   
 Erzeugen der Tabelle und initiale Befüllung:   
 `create table highways as select * from planet_osm_line where highway is not null`   
 Ergänzen einer eindeutigen ID (die OSM-ID ist z.T. doppelt belegt)      
@@ -36,7 +35,9 @@ Felder für Quell und Zielknoten:
 `alter table highways add column target integer;` 
 `create index highways_trgt_idx on highways(target);`   
 Bei kleineren Datensätzen kann die Topologie wie folgt erzeugt werden:   
-`select pgr_createTopology('highways', 0.001, 'ways', 'osm_id')`
+`select pgr_createTopology('highways', 0.001, 'ways', 'osm_id')`   
+Bei grossen Datensätzen muss stückweise (z.B. 10000 Records auf einmal) gearbeitet werden. In Anlehnung an den [Post](https://gis.stackexchange.com/questions/270780/pgr-createtopology-with-large-datasets) zum Thema findet sich ein entsprechendes Python Skript unter:[https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py](https://github.com/SchulzeAlthoff/InspireDataChallenge/blob/master/topology.py)
+`python3 topology.py --host localhost --user bochum --password bochum --dbname helsinki_osm --port 5432`    
 
 
 
