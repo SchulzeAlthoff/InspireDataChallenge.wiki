@@ -80,6 +80,12 @@ highways_vertices_pgr (neu gebildete Knoten als Start und Endpunkte der Kanten)
 * the_geom geometry(Point,3067)
 )
 
+### 5. Hinzufügen der Längeninformation
+Damit die Berechnung schneller geht:    
+`ALTER TABLE public.highways ADD COLUMN length double precision;`   
+`update highways SET length = ST_Length(way)'   
+
+
 
 
 
