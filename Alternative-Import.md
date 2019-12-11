@@ -84,6 +84,9 @@ highways_vertices_pgr (neu gebildete Knoten als Start und Endpunkte der Kanten)
 Damit die Berechnung schneller geht:    
 `ALTER TABLE public.highways ADD COLUMN length double precision;`   
 `update highways SET length = ST_Length(way)'   
+Test mit einfachen Satements:
+`SELECT * FROM pgr_dijkstra(
+'SELECT id AS id, source AS source, target AS target, length AS cost FROM highways',54727,54728,directed := true);` 
 
 
 
